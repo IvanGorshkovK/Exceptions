@@ -12,22 +12,25 @@ public class Library {
         for (Book book : catalog) {
             if (book.getTitle().equalsIgnoreCase(title) && book.getAuthor().equalsIgnoreCase(author)) {
                 book.setAvailableCopies(book.getAvailableCopies()+copies);
+                return;
             }
-            catalog.add(new Book(title, author, copies));
         }
+        catalog.add(new Book(title, author, copies));
     }
 
-    //уменьшает copies или бросает исключение
-    public void takeBook(String title){
-        for(Book book : catalog){
-            if(book.getTitle().equalsIgnoreCase(title)){
-                if(book.getAvailableCopies() == 0) {
+
+    public void takeBook(String title) {
+        //Поиск книги в каталоге
+        for (Book b : catalog) {
+            if (b.getTitle().equalsIgnoreCase(title.trim())) {
+                if (b.getAvailableCopies() == 0) {
                     throw new NoAvailableCopiesException(title);
                 }
-            }else{
-                throw new ItemNotFoundException(title);
+                b.setAvailableCopies(b.getAvailableCopies() - 1);
+                return;
             }
         }
+        throw new IllegalArgumentException("Книга " +  title + " не найдена в каталоге.");
     }
 
     //увеличивает copies или бросает исключение
@@ -43,6 +46,6 @@ public class Library {
 
     //возвращает список всех книг
     public List<Book> getAllBooks(){
-        return catalog;
+        return new ArrayList<>(catalog);
     }
 }
